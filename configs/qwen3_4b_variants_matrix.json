@@ -1,0 +1,137 @@
+{
+  "base_config": "configs/qwen3_4b_lora_mmlu.json",
+  "runs": [
+    {
+      "name": "qwen3_4b_lora",
+      "overrides": {
+        "adapter": {
+          "method": "lora",
+          "use_rslora": false,
+          "use_qalora": false,
+          "init_lora_weights": true
+        },
+        "quantization": {
+          "load_in_4bit": false
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-lora"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_lora",
+          "adapters": {
+            "base": null,
+            "lora": "outputs/qwen3-4b-lora"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen3_4b_qlora",
+      "overrides": {
+        "adapter": {
+          "method": "qlora"
+        },
+        "quantization": {
+          "load_in_4bit": true
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-qlora"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_qlora",
+          "adapters": {
+            "base": null,
+            "qlora": "outputs/qwen3-4b-qlora"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen3_4b_rslora",
+      "overrides": {
+        "adapter": {
+          "method": "rslora",
+          "use_rslora": true
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-rslora"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_rslora",
+          "adapters": {
+            "base": null,
+            "rslora": "outputs/qwen3-4b-rslora"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen3_4b_adalora",
+      "overrides": {
+        "adapter": {
+          "method": "adalora",
+          "adalora_init_r": 32,
+          "adalora_target_r": 16,
+          "adalora_tinit": 100,
+          "adalora_tfinal": 800,
+          "adalora_delta_t": 10
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-adalora"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_adalora",
+          "adapters": {
+            "base": null,
+            "adalora": "outputs/qwen3-4b-adalora"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen3_4b_qalora",
+      "overrides": {
+        "adapter": {
+          "method": "qalora",
+          "use_qalora": true,
+          "qalora_group_size": 16
+        },
+        "quantization": {
+          "load_in_4bit": true
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-qalora"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_qalora",
+          "adapters": {
+            "base": null,
+            "qalora": "outputs/qwen3-4b-qalora"
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen3_4b_loftq",
+      "overrides": {
+        "adapter": {
+          "method": "loftq",
+          "init_lora_weights": "loftq"
+        },
+        "quantization": {
+          "load_in_4bit": true
+        },
+        "train": {
+          "output_dir": "outputs/qwen3-4b-loftq"
+        },
+        "eval": {
+          "output_dir": "results/mmlu_qwen3_4b_loftq",
+          "adapters": {
+            "base": null,
+            "loftq": "outputs/qwen3-4b-loftq"
+          }
+        }
+      }
+    }
+  ]
+}
